@@ -16,7 +16,7 @@ const UserData = async(props) => {
             return notFound();
         }
     }
-    checkUser();
+    await checkUser();
     
    
 
