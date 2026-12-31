@@ -7,8 +7,12 @@ import User from "@/app/models/User";
 
 
 export const initiate = async(amount, to_username, paymentform) => {
-await connectDb();
-var instance = new Razorpay({ key_id: process.env.NEXT_PUBLIC_KEY_ID, key_secret: process.env.NEXT_PUBLIC_KEY_SECRET })
+  try {
+    await connectDb();
+var instance = new Razorpay({ key_id: process.env.RAZORPAY_KEY_ID, key_secret: process.env.RAZORPAY_KEY_SECRET })
+if (!process.env.RAZORPAY_KEY_ID || !process.env.RAZORPAY_KEY_SECRET) {
+  throw new Error("Razorpay credentials missing");
+}
 
 let options = {
     amount:Number.parseInt(amount) *100,
@@ -21,9 +25,11 @@ let x =await instance.orders.create(options)
 
 console.log("paymentform",paymentform);
 console.log("name",paymentform.name);
-
+console.log("PAYMENT FORM:", paymentform);
+console.log("PAYMENT NAME:", paymentform?.name);
+console.log("PAYMENT MESSAGE:", paymentform?.message);
 await Payment.create({
-     oid:x.id,
+  oid:x.id,
 amount:amount,
 to_user:to_username,
 name:paymentform.name,
@@ -31,6 +37,16 @@ message:paymentform.message,
 
 })
 return x;
+  } catch (error) {
+    console.log("RAZORPAY STATUS:", error.statusCode);
+    console.log("RAZORPAY ERROR:", error.error);
+    console.log("RAZORPAY MESSAGE:", error.message);
+  
+    throw error;
+  }
+
+
+
 }
 
 {/*export const fetchuser = async(username) =>{

@@ -50,7 +50,15 @@ amount:""
         })
     }
     const pay = async(amount) => {
-     
+        if (paymentform.name.trim().length < 3) {
+            toast.error("Please enter your name");
+            return;
+          }
+        
+          if (paymentform.message.trim().length < 4) {
+            toast.error("Please enter a message");
+            return;
+          }
         let a = await initiate(amount, username, paymentform)
         let orderId=a.id
         var options = {
@@ -74,7 +82,8 @@ amount:""
                 "color": "#3399cc"
             }
         };
-        var rzp1 = new Razorpay(options);
+        //var rzp1 = new Razorpay(options);
+        var rzp1 = new window.Razorpay(options);
        
             rzp1.open();
            
@@ -148,11 +157,55 @@ fill
 
         <button type="button"   onClick={() => pay(paymentform.amount)} className="text-white bg-gradient-to-br from-purple-600 to-blue-500 hover:bg-gradient-to-bl focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800 font-medium rounded-base text-sm px-4 py-2.5 text-center leading-5 disabled:bg-slate-800 disabled:from-slate-600 disabled:to-gray-500 " disabled={paymentform.name.length<3 || paymentform?.message.length<4 || paymentform.amount.length <1}>Pay</button>
     </div>
-    <div className="flex gap-2 mt-5">
+    {/*<div className="flex gap-2 mt-5">
     <button className="bg-slate-800  p-3 rounded-lg" onClick={()=>pay(10)}>₹10</button>
     <button className="bg-slate-800  p-3 rounded-lg" onClick={()=>pay(20)}>₹20</button>
     <button className="bg-slate-800  p-3 rounded-lg" onClick={()=>pay(30)}>₹30</button>
-    </div>
+    </div>*/}
+
+<div className="flex gap-2 mt-5">
+  <button
+    className="bg-slate-800 p-3 rounded-lg"
+    onClick={() => {
+      setPaymentform({
+        ...paymentform,
+        amount: "10"
+      });
+      pay(10);
+    }}
+  >
+    ₹10
+  </button>
+
+  <button
+    className="bg-slate-800 p-3 rounded-lg"
+    onClick={() => {
+      setPaymentform({
+        ...paymentform,
+        amount: "20"
+      });
+      pay(20);
+    }}
+  >
+    ₹20
+  </button>
+
+  <button
+    className="bg-slate-800 p-3 rounded-lg"
+    onClick={() => {
+      setPaymentform({
+        ...paymentform,
+       
+        amount: "30"
+      });
+      pay(30);
+    }}
+  >
+    ₹30
+  </button>
+</div>
+
+
     </div>
 
 

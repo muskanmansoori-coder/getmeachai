@@ -28,7 +28,13 @@ return NextResponse.redirect(
     new URL(`/${p.to_user}?paymentdone=true`, request.url)
   );
 }*/}
-export async function POST(request) {
+
+
+
+
+
+
+{/*export async function POST(request) {
     await connectDb();
     let body = await request.formData();
     body = Object.fromEntries(body);
@@ -46,10 +52,52 @@ export async function POST(request) {
           payment_id: body.razorpay_payment_id,
         },
         body.razorpay_signature,
-        process.env.NEXT_PUBLIC_KEY_SECRET
+        process.env.RAZORPAY_KEY_SECRET
       );
     //let xx= await validatePaymentVerification(body);
     return NextResponse.redirect(
+        new URL(`/${p.to_user}?paymentdone=true`, request.url)
+      );
+    }*/}
+
+
+    export async function POST(request) {
+      await connectDb();
+    
+      let body = await request.formData();
+      body = Object.fromEntries(body);
+    
+      // Check if payment exists
+      let p = await Payment.findOne({
+        oid: body.razorpay_order_id
+      });
+    
+      if (!p) {
+        return NextResponse.json(
+          { error: "Order is not found" },
+          { status: 404 }
+        );
+      }
+    
+      // Verify payment
+      const verified = validatePaymentVerification(
+        {
+          order_id: body.razorpay_order_id,
+          payment_id: body.razorpay_payment_id,
+        },
+        body.razorpay_signature,
+        process.env.RAZORPAY_KEY_SECRET
+      );
+    
+      if (!verified) {
+        return NextResponse.json(
+          { error: "Payment verification failed" },
+          { status: 400 }
+        );
+      }
+    
+      // Payment success
+      return NextResponse.redirect(
         new URL(`/${p.to_user}?paymentdone=true`, request.url)
       );
     }
