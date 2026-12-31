@@ -55,7 +55,7 @@ amount:""
         let orderId=a.id
         var options = {
             "key": process.env.NEXT_PUBLIC_KEY_ID, // Enter the Key ID generated from the Dashboard
-            "amount": amount, // Amount is in currency subunits. 
+            "amount":a.amount, // Amount is in currency subunits. 
             "currency": "INR",
             "name": "Getmeachai", //your business name
             "description": "",

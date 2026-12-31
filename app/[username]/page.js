@@ -4,6 +4,7 @@ import connectDb from "../db/connectDb";
 import { fetchpayments } from "@/Action/useraction";
 import { notFound } from "next/navigation";
 import User from "../models/User";
+import { Suspense } from "react";
 const UserData = async(props) => {
   
  await  connectDb()
@@ -22,7 +23,13 @@ const UserData = async(props) => {
 
     return(
         <div>
-            <PaymentPage username={params.username} payments={payments}/>
+             <Suspense fallback={<div>Loading Payment Page...</div>}>
+        <PaymentPage
+          username={params.username}
+          payments={payments}
+        />
+      </Suspense>
+           
         </div>
         
      )
