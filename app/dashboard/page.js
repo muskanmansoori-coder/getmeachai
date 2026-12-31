@@ -3,7 +3,7 @@
 
 
 import Dashboard from "@/components/Dashboard";
-import { useEffect } from "react";
+import { Suspense, useEffect } from "react";
 
 const dashboard = () => {
 
@@ -21,7 +21,9 @@ const dashboard = () => {
 
     
 return(
-   <Dashboard/>
+   <Suspense fallback={<div>Loading Dashboard...</div>}>
+   <Dashboard />
+ </Suspense>
 )
 }
 export default dashboard;
